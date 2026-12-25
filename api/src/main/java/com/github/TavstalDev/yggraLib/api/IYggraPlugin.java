@@ -36,24 +36,6 @@ public interface IYggraPlugin {
     String downloadUrl();
 
     /**
-     * Returns whether the GUI system is marked as initialized.
-     * <p>
-     * This may not be used on every platform, for example Velocity.
-     *
-     * @return {@code true} if the GUI system is marked as initialized, otherwise {@code false}
-     */
-    boolean isGuiInitialized();
-
-    /**
-     * Sets whether the GUI system is marked as initialized.
-     * <p>
-     * This may not be used on every platform, for example Velocity.
-     *
-     * @param value {@code true} if the GUI system is marked as initialized, otherwise {@code false}
-     */
-    void setIsGuiInitialized(boolean value);
-
-    /**
      * Returns the plugin configuration.
      *
      * @return the configuration object
