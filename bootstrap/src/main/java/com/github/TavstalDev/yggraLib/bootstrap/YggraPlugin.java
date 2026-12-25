@@ -88,16 +88,6 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
 
     /** {@inheritDoc} */
     @Override
-    public String name() {
-        return this.getName();
-    }
-
-    /** {@inheritDoc} */
-    @Override
-    public String version() { return this.getDescription().getVersion(); }
-
-    /** {@inheritDoc} */
-    @Override
     public TConfig config() { return _config; }
 
     /** {@inheritDoc} */
