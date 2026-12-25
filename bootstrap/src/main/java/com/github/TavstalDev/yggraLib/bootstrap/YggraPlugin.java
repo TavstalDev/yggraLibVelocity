@@ -69,12 +69,12 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
     /**
      * The logger used by this plugin.
      */
-    protected final YggraLogger _logger;
+    protected final YggraLogger logger;
 
     /**
      * The optional bStats plugin ID.
      */
-    protected final @Nullable Integer _pluginId;
+    protected final @Nullable Integer pluginId;
 
     /**
      * The library manager used to load external dependencies at runtime.
@@ -84,16 +84,16 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
     /**
      * The plugin configuration instance.
      */
-    protected TConfig _config;
+    protected TConfig config;
 
     /** {@inheritDoc} */
     @Override
-    public TConfig config() { return _config; }
+    public TConfig config() { return config; }
 
     /** {@inheritDoc} */
     @Override
     public YggraLogger logger() {
-        return _logger;
+        return logger;
     }
 
 
@@ -136,8 +136,8 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
      * @param libraries additional libraries to load, or {@code null}
      */
     public YggraPlugin(@Nullable Integer pluginId, @Nullable String[] repositories, @Nullable LibraryInfo[] libraries) {
-        _pluginId = pluginId;
-        _logger = new YggraLogger(this);
+        this.pluginId = pluginId;
+        logger = new YggraLogger(this);
         this.libraryManager = new VelocityLibraryManager<>(slfLogger, dataFolder, proxyServer.getPluginManager(), this);
         libraryManager.addMavenCentral();
         libraryManager.addSonatype();
@@ -166,7 +166,7 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
                     libraryManager.loadLibrary(builder.build());
                 }
                 catch (Exception ex) {
-                    _logger.error(String.format("Failed to load %s.%s v%s",
+                    logger.error(String.format("Failed to load %s.%s v%s",
                             library.groupId,
                             library.artifactId,
                             library.version
@@ -248,18 +248,18 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
             _serviceCollection.put(ISoundService.class, new SoundService());
             _serviceCollection.put(IScheduler.class, new SchedulerService(this, proxyServer));
 
-            if (_pluginId != null) {
+            if (pluginId != null) {
                 try {
-                    metricsFactory.make(this, _pluginId);
+                    metricsFactory.make(this, pluginId);
                 }
                 catch (Exception ex)
                 {
-                    _logger.error("Failed to initialize metrics.", ex);
+                    logger.error("Failed to initialize metrics.", ex);
                 }
             }
         }
         catch (Exception ex) {
-            _logger.error("Failed to initialize the plugin while " + phase + ".", ex);
+            logger.error("Failed to initialize the plugin while " + phase + ".", ex);
             return;
         }
         onPluginEnable(event);
@@ -338,7 +338,7 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
     @Override
     public CompletableFuture<@Nullable Boolean> isUpToDate() {
         return CompletableFuture.supplyAsync(() -> {
-            _logger.debug("Checking for updates...");
+            logger.debug("Checking for updates...");
             String downloadUrl = downloadUrl();
             URL url;
             try
@@ -346,7 +346,7 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
                 url = new URL(downloadUrl);
             }
             catch (Exception ex) {
-                _logger.error("Failed to get downloadURL.", ex);
+                logger.error("Failed to get downloadURL.", ex);
                 return null;
             }
 
@@ -359,7 +359,7 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
 
                 int responseCode = connection.getResponseCode();
                 if (responseCode != 200) {
-                    _logger.error("Up to date check failed with " + responseCode + " status code.");
+                    logger.error("Up to date check failed with " + responseCode + " status code.");
                     return null;
                 }
 
@@ -368,13 +368,13 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
 
                     JsonElement jsonElement = new Gson().fromJson(reader, JsonElement.class);
                     if (jsonElement == null || !jsonElement.isJsonObject()) {
-                        _logger.warn("Unexpected response from " + downloadUrl);
+                        logger.warn("Unexpected response from " + downloadUrl);
                         return null;
                     }
 
                     JsonObject jsonObject = jsonElement.getAsJsonObject();
                     if (!jsonObject.has("tag_name") || jsonObject.get("tag_name").isJsonNull()) {
-                        _logger.warn("Response from " + downloadUrl + " has no tag_name.");
+                        logger.warn("Response from " + downloadUrl + " has no tag_name.");
                         return null;
                     }
 
@@ -384,7 +384,7 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
                 }
             }
             catch (Exception ex) {
-                _logger.error("Failed to send up to date check.", ex);
+                logger.error("Failed to send up to date check.", ex);
                 return null;
             }
             finally {
@@ -408,7 +408,7 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
             Files.copy(in, target);
             return target;
         } catch (IOException ex) {
-            _logger.error(String.format("Failed to get '%s' resource file.", name), ex);
+            logger.error(String.format("Failed to get '%s' resource file.", name), ex);
             return null;
         }
     }
