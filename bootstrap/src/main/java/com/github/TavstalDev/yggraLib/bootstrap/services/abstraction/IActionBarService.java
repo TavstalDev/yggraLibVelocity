@@ -7,6 +7,9 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Map;
 
 
+/**
+ * Provides methods to send action bar messages to players.
+ */
 @SuppressWarnings("unused")
 public interface IActionBarService {
 

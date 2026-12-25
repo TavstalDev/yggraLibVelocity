@@ -18,7 +18,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
-/** {@inheritDoc} */
+/**
+ * Base command class for Velocity commands.
+ * It stores common command data and handles help messages and subcommands.
+ */
 public abstract class YggraCommand implements SimpleCommand,ICommand {
     protected final @NotNull IYggraPlugin plugin;
     protected final @NotNull ProxyServer proxyServer;

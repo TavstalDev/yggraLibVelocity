@@ -9,14 +9,19 @@ import com.velocitypowered.api.scheduler.ScheduledTask;
 
 import java.time.Duration;
 
-/** {@inheritDoc} */
+/**
+ * Scheduler service for Velocity.
+ * It runs tasks with the Velocity scheduler.
+ */
 public class SchedulerService implements IScheduler {
     private final IYggraPlugin plugin;
     private final ProxyServer proxy;
 
     /**
-     * Creates a new PaperScheduler_modern instance.
-     * @param plugin the plugin value
+     * Creates a new scheduler service.
+     *
+     * @param plugin the plugin that owns the tasks
+     * @param proxy the Velocity proxy server
      */
     public SchedulerService(IYggraPlugin plugin, ProxyServer proxy) {
         this.plugin = plugin;

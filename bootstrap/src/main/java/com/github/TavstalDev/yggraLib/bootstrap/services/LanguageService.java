@@ -9,10 +9,18 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
 
-/** {@inheritDoc} */
+/**
+ * Language service for Velocity.
+ * It returns the player's language based on Velocity locale data.
+ */
 public class LanguageService implements ILanguageService {
     private final ProxyServer proxy;
 
+    /**
+     * Creates a new language service.
+     *
+     * @param proxy the Velocity proxy server
+     */
     public LanguageService(ProxyServer proxy) {
         this.proxy = proxy;
     }

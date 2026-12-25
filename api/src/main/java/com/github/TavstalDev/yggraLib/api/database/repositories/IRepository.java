@@ -6,104 +6,104 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 /**
- * Generic CRUD contract for a database repository.
+ * Basic CRUD operations for a database repository.
  *
- * @param <ID> The type of the entity's identifier.
- * @param <T>  The entity type.
+ * @param <ID> the entity ID type
+ * @param <T>  the entity type
  */
 @SuppressWarnings("unused")
 public interface IRepository<ID, T> {
 
     /**
-     * Returns the name of the database table backing this repository.
+     * Returns the database table name used by this repository.
      *
-     * @return The table name.
+     * @return the table name
      */
     String getTableName();
 
     /**
-     * Ensures the required table exists and is up to date.
+     * Makes sure the table exists and matches the expected schema.
      */
     void checkSchema();
 
     /**
-     * Inserts a new entity into the database.
+     * Adds a new entity to the database.
      *
-     * @param entity The entity to add.
-     * @return true if the insert succeeded.
+     * @param entity the entity to add
+     * @return {@code true} if the insert worked, otherwise {@code false}
      */
     boolean add(T entity);
 
     /**
-     * Retrieves an entity by its identifier.
+     * Finds an entity by its ID.
      *
-     * @param id The entity identifier.
-     * @return The entity, or null if not found.
+     * @param id the entity ID
+     * @return the entity, or {@code null} if it was not found
      */
     @Nullable T findById(ID id);
 
     /**
-     * Retrieves entities matching the given criteria.
+     * Finds entities that match the given conditions.
      *
-     * @param cacheKey   Optional cache key; null to bypass caching.
-     * @param conditions The query conditions to filter by.
-     * @return A list of matching entities, or null if the query failed.
+     * @param cacheKey   optional cache key; use {@code null} to skip caching
+     * @param conditions the conditions to filter by
+     * @return a list of matching entities, or {@code null} if the query failed
      */
     @Nullable List<T> findByCriteria(@Nullable String cacheKey, QueryCondition... conditions);
 
     /**
-     * Retrieves all entities of this type.
+     * Returns all entities from this repository.
      *
-     * @return A list of all entities, or null if the query failed.
+     * @return a list of all entities, or {@code null} if the query failed
      */
     @Nullable List<T> findAll();
 
     /**
      * Updates an existing entity in the database.
      *
-     * @param id     The identifier of the entity to update.
-     * @param entity The entity containing the updated data.
-     * @return true if the update succeeded.
+     * @param id     the ID of the entity to update
+     * @param entity the entity with the new data
+     * @return {@code true} if the update worked, otherwise {@code false}
      */
     boolean update(ID id, T entity);
 
     /**
      * Deletes an entity from the database.
      *
-     * @param entity The entity to delete.
-     * @return true if the deletion succeeded.
+     * @param entity the entity to delete
+     * @return {@code true} if the delete worked, otherwise {@code false}
      */
     boolean delete(T entity);
 
     /**
-     * Deletes an entity by its identifier.
+     * Deletes an entity by its ID.
      *
-     * @param id The identifier of the entity to delete.
-     * @return true if the deletion succeeded.
+     * @param id the ID of the entity to delete
+     * @return {@code true} if the delete worked, otherwise {@code false}
      */
     boolean deleteById(ID id);
 
     /**
-     * Deletes entities matching the given criteria.
+     * Deletes entities that match the given conditions.
      *
-     * @param conditions The query conditions to filter by.
-     * @return true if the deletion succeeded.
+     * @param conditions the conditions to filter by
+     * @return {@code true} if the delete worked, otherwise {@code false}
      */
     @SuppressWarnings("UnusedReturnValue")
     boolean deleteByCriteria(QueryCondition... conditions);
 
     /**
-     * Checks whether an entity with the given identifier exists.
+     * Checks whether an entity with the given ID exists.
      *
-     * @param id The identifier to check.
-     * @return true if the entity exists.
+     * @param id the ID to check
+     * @return {@code true} if the entity exists, otherwise {@code false}
      */
     boolean existsById(ID id);
 
     /**
-     * Returns the total number of entities in the table.
+     * Returns the number of entities in the table.
      *
-     * @return The entity count.
+     * @return the entity count
      */
     long count();
 }

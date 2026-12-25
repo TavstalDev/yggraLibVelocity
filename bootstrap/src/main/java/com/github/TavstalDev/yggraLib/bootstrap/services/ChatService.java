@@ -18,7 +18,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Modern implementation of ChatService for newer Minecraft versions.
+ * Chat service for Velocity.
+ * It sends messages and builds Adventure components.
  */
 public class ChatService implements IChatService {
     private final IYggraPlugin plugin;
@@ -26,9 +27,10 @@ public class ChatService implements IChatService {
     private final ITranslationService translator;
 
     /**
-     * Creates a new ChatService_modern instance.
-     * @param plugin the plugin value
-     * @param translationService the translationService value
+     * Creates a new chat service.
+     *
+     * @param plugin the plugin instance
+     * @param translationService the translation service to use
      */
     public ChatService(IYggraPlugin plugin, ITranslationService translationService) {
         this.plugin = plugin;

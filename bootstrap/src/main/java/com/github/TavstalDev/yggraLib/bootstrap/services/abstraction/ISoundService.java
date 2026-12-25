@@ -9,18 +9,18 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Provides methods to resolve and play sounds for players or locations.
+ * Provides methods to create and play sounds for players.
  */
 public interface ISoundService {
 
     /**
-     * Resolves a Bukkit sound by name.
+     * Creates a sound from a sound key.
      *
-     * @param name the sound name
-     * @param source the source of the sound
-     * @param volume the volume of the sound
-     * @param pitch the pitch of the sound
-     * @return an optional containing the sound if found
+     * @param name the sound key name
+     * @param source the sound source
+     * @param volume the sound volume
+     * @param pitch the sound pitch
+     * @return an optional with the sound, or empty if it could not be created
      */
     Optional<Sound> get(@NotNull @KeyPattern String name, Sound.Source source, float volume, float pitch);
 

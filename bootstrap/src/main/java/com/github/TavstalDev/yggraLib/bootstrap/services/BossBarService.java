@@ -10,13 +10,15 @@ import net.kyori.adventure.text.Component;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * Boss bar service for Velocity.
+ * It creates, shows, updates, and hides Adventure boss bars.
+ */
 public class BossBarService implements IBossBarService {
     /** Bars managed by this implementation, keyed by caller-chosen identifier. */
     private final HashMap<String, BossBar> bossBars = new HashMap<>();
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void hideAll() {
         for (net.kyori.adventure.bossbar.BossBar bossBar : bossBars.values()) {
@@ -27,63 +29,49 @@ public class BossBarService implements IBossBarService {
         }
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void clearAll() {
         hideAll();
         bossBars.clear();
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void showFor(String id, Player player) {
         net.kyori.adventure.bossbar.BossBar bossBar = ensureExists(id);
         player.showBossBar(bossBar);
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void showFor(String id, List<Player> players) {
         for (Player player : players)
             showFor(id, player);
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void hideFor(String id, Player player) {
         net.kyori.adventure.bossbar.BossBar bossBar = ensureExists(id);
         player.hideBossBar(bossBar);
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void hideFor(String id, List<Player> players) {
         for (Player player : players)
             hideFor(id, player);
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void updateProgress(String id, float progress) {
         net.kyori.adventure.bossbar.BossBar bossBar = ensureExists(id);
         bossBar.progress(progress);
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void updateTitle(String id, String title) {
         net.kyori.adventure.bossbar.BossBar bossBar = ensureExists(id);

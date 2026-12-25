@@ -12,6 +12,10 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Title service for Velocity.
+ * It shows title and subtitle messages to players.
+ */
 public class TitleService implements ITitleService {
     private static final net.kyori.adventure.title.Title.Times defaultTimes = net.kyori.adventure.title.Title.Times.times(
             Duration.ofMillis(500),   // Fade In: 0.5 seconds
@@ -19,33 +23,25 @@ public class TitleService implements ITitleService {
             Duration.ofSeconds(1)     // Fade Out: 1 second
     );
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void send(@NotNull Player player, @NotNull String title, @NotNull String subTitle) {
         send(player, title, subTitle, new HashMap<>(), defaultTimes);
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void send(@NotNull Player player, @NotNull String title, @NotNull String subTitle, @NotNull Map<String, Object> arguments) {
         send(player, title, subTitle, arguments, defaultTimes);
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void send(@NotNull Player player, @NotNull String title, @NotNull String subTitle, @NotNull net.kyori.adventure.title.Title.Times times) {
         send(player, title, subTitle, new HashMap<>(), times);
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void send(@NotNull Player player, @NotNull String title, @NotNull String subTitle, @NotNull Map<String, Object> arguments, @NotNull net.kyori.adventure.title.Title.Times times) {
         String t = ArgumentUtils.apply(title, arguments);
@@ -53,17 +49,13 @@ public class TitleService implements ITitleService {
         send(player, AdventureUtils.parse(t), AdventureUtils.parse(s), times);
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void send(@NotNull Player player, @NotNull Component title, @NotNull Component subTitle) {
         send(player, title, subTitle, defaultTimes);
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void send(@NotNull Player player, @NotNull Component title, @NotNull Component subTitle, @NotNull net.kyori.adventure.title.Title.Times times) {
         int fadeIn = Math.round((float) times.fadeIn().toMillis() / 50);

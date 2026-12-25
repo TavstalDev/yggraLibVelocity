@@ -36,16 +36,20 @@ public interface IYggraPlugin {
     String downloadUrl();
 
     /**
-     * Returns whether the GUI listeners have been initialized.
+     * Returns whether the GUI system is marked as initialized.
+     * <p>
+     * This may not be used on every platform, for example Velocity.
      *
-     * @return {@code true} if the GUI system is initialized, {@code false} otherwise
+     * @return {@code true} if the GUI system is marked as initialized, otherwise {@code false}
      */
     boolean isGuiInitialized();
 
     /**
-     * Sets whether the GUI listeners have been initialized.
+     * Sets whether the GUI system is marked as initialized.
+     * <p>
+     * This may not be used on every platform, for example Velocity.
      *
-     * @param value {@code true} if the GUI system is initialized, {@code false} otherwise
+     * @param value {@code true} if the GUI system is marked as initialized, otherwise {@code false}
      */
     void setIsGuiInitialized(boolean value);
 
@@ -90,8 +94,21 @@ public interface IYggraPlugin {
      */
     File dataFolder();
 
+    /**
+     * Saves a bundled resource to the plugin data folder.
+     *
+     * @param name the resource name or path
+     * @return the saved file path, or {@code null} if the resource could not be saved
+     */
     @Nullable Path saveResource(String name);
 
+    /**
+     * Returns the platform server object.
+     * <p>
+     * For Velocity, this is usually the proxy server instance.
+     *
+     * @return the server object
+     */
     Object getProxyServer();
 
     /**

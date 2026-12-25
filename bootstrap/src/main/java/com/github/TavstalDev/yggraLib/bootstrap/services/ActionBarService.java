@@ -10,26 +10,24 @@ import org.jetbrains.annotations.NotNull;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Action bar service for Velocity.
+ * It sends action bar messages to players.
+ */
 public class ActionBarService implements IActionBarService {
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void send(@NotNull Player player, @NotNull Component component) {
         player.sendActionBar(component);
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void send(@NotNull Player player, @NotNull String message) {
         send(player, message, new HashMap<>());
     }
 
-    /**
-     * {@inheritDoc}
-     */
+    /** {@inheritDoc} */
     @Override
     public void send(@NotNull Player player, @NotNull String message, @NotNull Map<String, Object> parameters) {
         String msg = ArgumentUtils.apply(message, parameters);

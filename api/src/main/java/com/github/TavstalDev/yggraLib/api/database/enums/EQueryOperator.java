@@ -25,10 +25,7 @@ public enum EQueryOperator {
     IN("IN");
 
     /**
-     * -- GETTER --
-     *  Returns the SQL string representation of this operator.
-     *
-     * @return The SQL operator (e.g. {@code =}, {@code <>}, {@code LIKE}).
+     * The SQL text for this operator.
      */
     private final String sqlOperator;
 

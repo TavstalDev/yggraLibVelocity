@@ -22,9 +22,9 @@ import java.util.stream.Collectors;
 
 /**
  * Base implementation of {@link IRepository} for annotation-based entities.
- * It provides shared CRUD logic, caching, and SQL statement handling.
+ * It contains shared CRUD logic, caching, and SQL handling.
  *
- * @param <ID> the entity identifier type
+ * @param <ID> the entity ID type
  * @param <T>  the entity type
  */
 public abstract class RepositoryBase<ID, T> implements IRepository<ID, T> {
@@ -530,9 +530,9 @@ public abstract class RepositoryBase<ID, T> implements IRepository<ID, T> {
     /**
      * Runs a custom SQL query and maps the result to entities.
      *
-     * @param sql  the SQL query to execute
+     * @param sql  the SQL query to run
      * @param args the query parameter values
-     * @return a list of mapped entities; the list may be empty if no rows are found or an error occurs
+     * @return a list of mapped entities; the list may be empty if nothing is found or an error happens
      */
     public List<T> query(String sql, Object... args) {
         List<T> results = new ArrayList<>();

@@ -15,13 +15,13 @@ import java.util.Map;
 public final class TypeUtils {
 
     /**
-     * Attempts to cast an object to a specified target class.
+     * Tries to cast an object to the given class.
      *
-     * @param obj           The object to be cast.
-     * @param targetClass   The target class to cast the object to.
-     * @param optionalLogger An optional logger for logging errors or warnings.
-     * @param <T>           The type of the target class.
-     * @return The cast object if successful, or null if the cast fails.
+     * @param obj            the object to cast
+     * @param targetClass    the target class
+     * @param optionalLogger an optional logger for warnings or errors
+     * @param <T>            the target type
+     * @return the cast object, or {@code null} if the cast fails
      */
     public static <T> @Nullable T cast(@NotNull Object obj, @NotNull Class<T> targetClass, @Nullable YggraLogger optionalLogger) {
         boolean hasLogger = optionalLogger != null;
@@ -47,12 +47,12 @@ public final class TypeUtils {
     }
 
     /**
-     * Attempts to cast an object to a list of a specified type.
+     * Tries to cast an object to a list.
      *
-     * @param obj           The object to be cast.
-     * @param optionalLogger An optional logger for logging warnings or errors.
-     * @param <T>           The type of the elements in the list.
-     * @return A list of the specified type if the cast is successful, or null if the cast fails.
+     * @param obj            the object to cast
+     * @param optionalLogger an optional logger for warnings or errors
+     * @param <T>            the list element type
+     * @return the typed list, or {@code null} if the cast fails
      */
     public static <T> @Nullable List<T> castAsList(@NotNull Object obj, @Nullable YggraLogger optionalLogger) {
         boolean hasLogger = optionalLogger != null;
@@ -86,13 +86,13 @@ public final class TypeUtils {
     }
 
     /**
-     * Attempts to cast an object to a map with specified key and value types.
+     * Tries to cast an object to a map.
      *
-     * @param obj           The object to be cast.
-     * @param optionalLogger An optional logger for logging warnings or errors.
-     * @param <K>           The type of the keys in the map.
-     * @param <V>           The type of the values in the map.
-     * @return A map of the specified key-value types if the cast is successful, or null if the cast fails.
+     * @param obj            the object to cast
+     * @param optionalLogger an optional logger for warnings or errors
+     * @param <K>            the key type
+     * @param <V>            the value type
+     * @return the typed map, or {@code null} if the cast fails
      */
     public static <K, V> @Nullable Map<K, V> castAsMap(@NotNull Object obj, @Nullable YggraLogger optionalLogger) {
         boolean hasLogger = optionalLogger != null;
@@ -118,13 +118,13 @@ public final class TypeUtils {
     }
 
     /**
-     * Attempts to cast an object to a list of maps with specified key and value types.
+     * Tries to cast an object to a list of maps.
      *
-     * @param obj           The object to be cast.
-     * @param optionalLogger An optional logger for logging warnings or errors.
-     * @param <K>           The type of the keys in the maps.
-     * @param <V>           The type of the values in the maps.
-     * @return A list of maps if the cast is successful, or null if the cast fails.
+     * @param obj            the object to cast
+     * @param optionalLogger an optional logger for warnings or errors
+     * @param <K>            the key type
+     * @param <V>            the value type
+     * @return the typed list of maps, or {@code null} if the cast fails
      */
     public static <K, V> @Nullable List<Map<K, V>> castAsListOfMaps(@NotNull Object obj, @Nullable YggraLogger optionalLogger) {
         boolean hasLogger = optionalLogger != null;

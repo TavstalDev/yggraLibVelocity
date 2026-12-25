@@ -4,6 +4,9 @@ import com.velocitypowered.api.proxy.Player;
 
 import java.util.List;
 
+/**
+ * Provides methods to create and manage boss bars for players.
+ */
 @SuppressWarnings("unused")
 public interface IBossBarService {
 

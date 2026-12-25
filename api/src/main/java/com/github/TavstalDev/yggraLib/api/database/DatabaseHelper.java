@@ -156,10 +156,10 @@ public class DatabaseHelper {
     }
 
     /**
-     * Checks whether the field type supports SQL AUTO_INCREMENT.
+     * Checks whether the field type supports SQL auto increment.
      *
-     * @param field The Java field to check.
-     * @return true if the field is an integer or long type.
+     * @param field the Java field to check
+     * @return {@code true} if the field is an integer type, otherwise {@code false}
      */
     public static boolean shouldAutoIncrement(Field field) {
         switch (field.getType().getName()) {
@@ -174,14 +174,14 @@ public class DatabaseHelper {
     }
 
     /**
-     * Sets a field value on an entity, converting String values to Instant or LocalDateTime
-     * when the target field type requires it.
+     * Sets a field value on an entity.
+     * It also converts common database values to the target field type when needed.
      *
-     * @param entity The entity instance.
-     * @param field The field to set.
-     * @param value The value to set.
-     * @param <T> The entity type.
-     * @throws IllegalAccessException if the field is inaccessible.
+     * @param entity the entity instance
+     * @param field the field to set
+     * @param value the value to set
+     * @param <T> the entity type
+     * @throws IllegalAccessException if the field cannot be accessed
      */
     public static <T> void setValueSafely(T entity, Field field, Object value) throws IllegalAccessException {
         if (value != null) {
@@ -220,13 +220,12 @@ public class DatabaseHelper {
     }
 
     /**
-     * Checks if the given class represents a composite key type.
+     * Checks whether the given class is a composite key type.
      * <p>
-     * A composite key is any type that is not a primitive, String, UUID, Number, or Boolean.
-     * These are considered "simple" types and are not composite keys.
+     * Simple types like primitives, String, UUID, Number, and Boolean are not composite keys.
      *
      * @param clazz the class to check
-     * @return true if the class is a composite key type, false otherwise
+     * @return {@code true} if the class is a composite key type, otherwise {@code false}
      */
     public static boolean isCompositeKey(Class<?> clazz) {
         return !(clazz.isPrimitive() ||
@@ -239,8 +238,8 @@ public class DatabaseHelper {
     /**
      * Checks whether the given data source connects to a MariaDB database.
      *
-     * @param dataSource The HikariCP data source to test.
-     * @return true if the underlying database is MariaDB, false otherwise.
+     * @param dataSource the HikariCP data source to test
+     * @return {@code true} if the database is MariaDB, otherwise {@code false}
      */
     public static boolean isMariaDB(HikariDataSource dataSource) {
         try (Connection connection = dataSource.getConnection()) {

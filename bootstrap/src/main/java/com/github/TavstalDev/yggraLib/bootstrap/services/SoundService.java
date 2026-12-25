@@ -12,7 +12,8 @@ import java.util.Locale;
 import java.util.Optional;
 
 /**
- * Modern implementation of SoundService for newer Minecraft versions.
+ * Sound service for Velocity.
+ * It creates and plays Adventure sounds.
  */
 public class SoundService implements ISoundService {
 

@@ -7,6 +7,9 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 
+/**
+ * Provides methods to show title and subtitle messages to players.
+ */
 @SuppressWarnings("unused")
 public interface ITitleService {
 
