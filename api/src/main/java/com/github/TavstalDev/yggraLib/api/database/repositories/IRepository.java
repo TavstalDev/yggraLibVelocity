@@ -1,6 +1,7 @@
 package com.github.TavstalDev.yggraLib.api.database.repositories;
 
 import com.github.TavstalDev.yggraLib.api.database.QueryCondition;
+import com.github.TavstalDev.yggraLib.api.database.QueryCriteriaGroup;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -52,6 +53,17 @@ public interface IRepository<ID, T> {
     @Nullable List<T> findByCriteria(@Nullable String cacheKey, QueryCondition... conditions);
 
     /**
+     * Finds entities that match the given criteria groups.
+     * Conditions within a group are combined using that group's logic,
+     * while the groups themselves are combined with {@code OR}.
+     *
+     * @param cacheKey   optional cache key; use {@code null} to skip caching
+     * @param conditions the criteria groups to filter by
+     * @return a list of matching entities, or {@code null} if the query failed
+     */
+    @Nullable List<T> findByCriteria(@Nullable String cacheKey, QueryCriteriaGroup... conditions);
+
+    /**
      * Returns all entities from this repository.
      *
      * @return a list of all entities, or {@code null} if the query failed
@@ -91,6 +103,17 @@ public interface IRepository<ID, T> {
      */
     @SuppressWarnings("UnusedReturnValue")
     boolean deleteByCriteria(QueryCondition... conditions);
+
+    /**
+     * Deletes entities that match the given criteria groups.
+     * Conditions within a group are combined using that group's logic,
+     * while the groups themselves are combined with {@code OR}.
+     *
+     * @param conditions the criteria groups to filter by
+     * @return {@code true} if the delete worked, otherwise {@code false}
+     */
+    @SuppressWarnings("UnusedReturnValue")
+    boolean deleteByCriteria(QueryCriteriaGroup... conditions);
 
     /**
      * Checks whether an entity with the given ID exists.

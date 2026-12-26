@@ -1,17 +1,19 @@
 package com.github.TavstalDev.yggraLib.api.database;
 
 import com.github.TavstalDev.yggraLib.api.database.enums.EQueryOperator;
+import lombok.Getter;
 
 /**
  * Represents one condition used in a database query.
  */
+@Getter
 public class QueryCondition {
     /** The name of the database column. */
-    public String columnName;
+    private final String columnName;
     /** The comparison operator to use. */
-    public EQueryOperator operator;
+    private final EQueryOperator operator;
     /** The value to compare with the column. */
-    public Object value;
+    private final Object value;
 
     /**
      * Creates a new query condition.
