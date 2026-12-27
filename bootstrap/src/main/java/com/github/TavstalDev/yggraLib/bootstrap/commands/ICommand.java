@@ -1,6 +1,7 @@
 package com.github.TavstalDev.yggraLib.bootstrap.commands;
 
 import com.velocitypowered.api.command.CommandSource;
+import com.velocitypowered.api.command.SimpleCommand;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -11,7 +12,7 @@ import java.util.Set;
  * Represents a command used by this library.
  * It provides basic command data and help handling.
  */
-public interface ICommand {
+public interface ICommand extends SimpleCommand {
 
     /**
      * Returns the main command name.

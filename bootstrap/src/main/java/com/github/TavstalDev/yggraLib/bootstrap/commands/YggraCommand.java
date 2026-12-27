@@ -22,7 +22,7 @@ import java.util.*;
  * Base command class for Velocity commands.
  * It stores common command data and handles help messages and subcommands.
  */
-public abstract class YggraCommand implements SimpleCommand,ICommand {
+public abstract class YggraCommand implements ICommand {
     protected final @NotNull IYggraPlugin plugin;
     protected final @NotNull ProxyServer proxyServer;
     protected final @NotNull ITranslationService translationService;
