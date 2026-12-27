@@ -150,13 +150,25 @@ public abstract class YggraCommand implements ICommand {
     @Override
     public void sendHelp(CommandSource sender, int page) {
         if (subCommands == null || subCommands.isEmpty()) {
+            String syntaxTxt;
+            String descriptionTxt;
+            if (sender instanceof Player player) {
+                UUID playerId = player.getUniqueId();
+                syntaxTxt = syntax == null ? "" : translationService.localize(playerId, syntax);
+                descriptionTxt = description == null ? "": translationService.localize(playerId, description);
+            }
+            else {
+                syntaxTxt = syntax == null ? "" : translationService.localize(syntax);
+                descriptionTxt = description == null ? "": translationService.localize(description);
+            }
+
             if (parent != null) {
                 chatService.sendCommandReply(sender, "commands.help.line", MapUtil.of(
                         "command", parent.getCommand(),
                         "subcommand", getCommand(),
                         "permission", permission == null ? "" : permission,
-                        "syntax", syntax == null ? "" : syntax,
-                        "description", description == null ? "": description
+                        "syntax", syntaxTxt,
+                        "description", descriptionTxt
                         )
                 );
             }
@@ -165,8 +177,8 @@ public abstract class YggraCommand implements ICommand {
                         "command", command,
                         "subcommand", "",
                         "permission", permission == null ? "" : permission,
-                        "syntax", syntax == null ? "" : syntax,
-                        "description", description == null ? "": description
+                        "syntax", syntaxTxt,
+                        "description", descriptionTxt
                         )
                 );
             }
