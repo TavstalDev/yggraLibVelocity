@@ -150,6 +150,7 @@ public abstract class YggraCommand implements ICommand {
     @Override
     public void sendHelp(CommandSource sender, int page) {
         if (subCommands == null || subCommands.isEmpty()) {
+            String helpTxt = page == -1 ? "commands.common.usage" : "commands.help.line";
             String syntaxTxt;
             String descriptionTxt;
             if (sender instanceof Player player) {
@@ -163,7 +164,7 @@ public abstract class YggraCommand implements ICommand {
             }
 
             if (parent != null) {
-                chatService.sendCommandReply(sender, "commands.help.line", MapUtil.of(
+                chatService.sendCommandReply(sender, helpTxt, MapUtil.of(
                         "command", parent.getCommand(),
                         "subcommand", getCommand(),
                         "permission", permission == null ? "" : permission,
@@ -173,7 +174,7 @@ public abstract class YggraCommand implements ICommand {
                 );
             }
             else {
-                chatService.sendCommandReply(sender, "commands.help.line", MapUtil.of(
+                chatService.sendCommandReply(sender, helpTxt, MapUtil.of(
                         "command", command,
                         "subcommand", "",
                         "permission", permission == null ? "" : permission,
