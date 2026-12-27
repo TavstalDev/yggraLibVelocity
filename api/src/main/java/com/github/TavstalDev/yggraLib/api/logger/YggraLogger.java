@@ -40,8 +40,8 @@ public class YggraLogger {
      */
     public YggraLogger(IYggraPlugin plugin) {
         _plugin = plugin;
-        _module = plugin.name();
-        _logger = Logger.getLogger("");
+        _module = null;
+        _logger = Logger.getLogger(plugin.name());
     }
 
     /**
@@ -57,7 +57,7 @@ public class YggraLogger {
             _module = pluginName + " - " + module;
         else
             _module = module;
-        _logger = Logger.getLogger("");
+        _logger = Logger.getLogger(plugin.name());
     }
 
     /**
