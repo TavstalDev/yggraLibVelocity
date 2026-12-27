@@ -16,7 +16,6 @@ import com.github.TavstalDev.yggraLib.bootstrap.utils.VersionUtils;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.google.inject.Inject;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
 import com.velocitypowered.api.event.proxy.ProxyShutdownEvent;
@@ -48,18 +47,12 @@ import java.util.concurrent.CompletableFuture;
  * @param <TConfig> the configuration type used by the plugin
  */
 public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggraPlugin {
-    @Inject
-    protected ProxyServer proxyServer;
+    protected final ProxyServer proxyServer;
 
-    @Inject
-    private Logger slfLogger;
-
-    @Inject
     @DataDirectory
-    private Path dataFolder;
+    private final Path dataDirectory;
 
-    @Inject
-    private Metrics.Factory metricsFactory;
+    private final Metrics.Factory metricsFactory;
 
     /**
      * Stores registered services by their class type.
@@ -119,7 +112,7 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
     /** {@inheritDoc} */
     @Override
     public File dataFolder() {
-        return dataFolder.toFile();
+        return dataDirectory.toFile();
     }
 
     /** {@inheritDoc} */
@@ -135,10 +128,15 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
      * @param repositories additional Maven repositories to register, or {@code null}
      * @param libraries additional libraries to load, or {@code null}
      */
-    public YggraPlugin(@Nullable Integer pluginId, @Nullable String[] repositories, @Nullable LibraryInfo[] libraries) {
+    public YggraPlugin(ProxyServer proxyServer, Logger slfLogger, @DataDirectory Path dataDirectory,
+                       Metrics.Factory metricsFactory, @Nullable Integer pluginId,
+                       @Nullable String[] repositories, @Nullable LibraryInfo[] libraries) {
+        this.proxyServer = proxyServer;
+        this.dataDirectory = dataDirectory;
+        this.metricsFactory = metricsFactory;
         this.pluginId = pluginId;
         logger = new YggraLogger(this);
-        this.libraryManager = new VelocityLibraryManager<>(slfLogger, dataFolder, proxyServer.getPluginManager(), this);
+        this.libraryManager = new VelocityLibraryManager<>(slfLogger, this.dataDirectory, proxyServer.getPluginManager(), this);
         libraryManager.addMavenCentral();
         libraryManager.addSonatype();
         libraryManager.addRepository("https://jitpack.io");
@@ -183,8 +181,10 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
      * @param libraries additional libraries to load, or {@code null}
      */
     @SuppressWarnings("unused")
-    public YggraPlugin(@Nullable Integer pluginId, @Nullable LibraryInfo[] libraries) {
-        this(pluginId, null, libraries);
+    public YggraPlugin(ProxyServer proxyServer, Logger slfLogger, @DataDirectory Path dataDirectory,
+                       Metrics.Factory metricsFactory, @Nullable Integer pluginId,
+                       @Nullable LibraryInfo[] libraries) {
+        this(proxyServer, slfLogger, dataDirectory, metricsFactory, pluginId, null, libraries);
     }
 
     /**
@@ -193,15 +193,17 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
      * @param pluginId the optional bStats plugin ID
      */
     @SuppressWarnings("unused")
-    public YggraPlugin(@Nullable Integer pluginId) {
-        this(pluginId, null, null);
+    public YggraPlugin(ProxyServer proxyServer, Logger slfLogger, @DataDirectory Path dataDirectory,
+                       Metrics.Factory metricsFactory, @Nullable Integer pluginId) {
+        this(proxyServer, slfLogger, dataDirectory, metricsFactory, pluginId, null, null);
     }
 
     /**
      * Creates a new plugin instance with default settings.
      */
-    public YggraPlugin() {
-        this(null, null);
+    public YggraPlugin(ProxyServer proxyServer, Logger slfLogger, @DataDirectory Path dataDirectory,
+                       Metrics.Factory metricsFactory) {
+        this(proxyServer, slfLogger, dataDirectory, metricsFactory,null, null);
     }
 
     /**
@@ -396,7 +398,7 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
 
     /** {@inheritDoc} */
     public @Nullable Path saveResource(String name) {
-        Path target = dataFolder.resolve(name);
+        Path target = dataDirectory.resolve(name);
         if (Files.exists(target))
             return target;
 
