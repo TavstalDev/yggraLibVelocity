@@ -102,6 +102,9 @@ public abstract class YggraCommand implements SimpleCommand,ICommand {
     }
 
     /** {@inheritDoc} */
+    public @Nullable String getSyntax() { return syntax; }
+
+    /** {@inheritDoc} */
     @Override
     public @Nullable Set<String> getAliases() {
         return Set.of(aliases);
