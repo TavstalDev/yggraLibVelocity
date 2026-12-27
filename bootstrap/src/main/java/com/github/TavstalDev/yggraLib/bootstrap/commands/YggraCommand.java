@@ -25,15 +25,17 @@ public abstract class YggraCommand implements ICommand {
     protected final @NotNull ProxyServer proxyServer;
     protected final @NotNull ITranslationService translationService;
     protected final @NotNull IChatService chatService;
+    protected final @Nullable ICommand parent;
     protected final @NotNull String command;
     protected final @Nullable String[] aliases;
     protected final @Nullable String syntax;
+    protected final @Nullable String description;
     protected final @Nullable String permission;
     protected final @Nullable List<ICommand> subCommands;
     
     public YggraCommand(@NotNull IYggraPlugin plugin, @NotNull String baseCommand, @Nullable String[] aliases,
-                        @Nullable String syntax, @Nullable String permission,
-                        @Nullable List<ICommand> subCommands, boolean isSubCommand) throws Exception {
+                        @Nullable String syntax, @Nullable String description, @Nullable String permission,
+                        @Nullable List<ICommand> subCommands, @Nullable ICommand parent) throws Exception {
         this.plugin = plugin;
         this.proxyServer = (ProxyServer)plugin.getProxyServer();
         this.translationService = plugin.getRequiredService(ITranslationService.class);
@@ -41,10 +43,12 @@ public abstract class YggraCommand implements ICommand {
         this.command = baseCommand;
         this.aliases = aliases;
         this.syntax = syntax;
+        this.description = description;
         this.permission = permission;
         this.subCommands = subCommands;
+        this.parent = parent;
 
-        if (isSubCommand)
+        if (parent != null)
             return;
 
         CommandManager commandManager = proxyServer.getCommandManager();
@@ -56,14 +60,14 @@ public abstract class YggraCommand implements ICommand {
     }
 
     public YggraCommand(@NotNull IYggraPlugin plugin, @NotNull String baseCommand, @Nullable String[] aliases,
-                        @Nullable String syntax, @Nullable String permission,
+                        @Nullable String syntax, @Nullable String description, @Nullable String permission,
                         @Nullable List<ICommand> subCommands) throws Exception {
-        this(plugin, baseCommand, aliases, syntax, permission, subCommands, false);
+        this(plugin, baseCommand, aliases, syntax, description, permission, subCommands, null);
     }
 
     public YggraCommand(@NotNull IYggraPlugin plugin, @NotNull String baseCommand, @Nullable String[] aliases,
-                        @Nullable String syntax, @Nullable String permission) throws Exception {
-        this(plugin, baseCommand, aliases, syntax, permission, null);
+                        @Nullable String syntax, @Nullable String description, @Nullable String permission) throws Exception {
+        this(plugin, baseCommand, aliases, syntax, description, permission, null);
     }
 
     public YggraCommand(@NotNull IYggraPlugin plugin, @NotNull String baseCommand,  @Nullable String syntax,
@@ -100,6 +104,7 @@ public abstract class YggraCommand implements ICommand {
     }
 
     /** {@inheritDoc} */
+    @Override
     public @Nullable String getSyntax() { return syntax; }
 
     /** {@inheritDoc} */
@@ -145,12 +150,26 @@ public abstract class YggraCommand implements ICommand {
     @Override
     public void sendHelp(CommandSource sender, int page) {
         if (subCommands == null || subCommands.isEmpty()) {
-            chatService.sendCommandReply(sender, "commands.help.line", MapUtil.of(
-                            "command", command,
-                            "permission", permission,
-                            "syntax", syntax
-                    )
-            );
+            if (parent != null) {
+                chatService.sendCommandReply(sender, "commands.help.line", MapUtil.of(
+                        "command", parent.getCommand(),
+                        "subcommand", getCommand(),
+                        "permission", permission == null ? "" : permission,
+                        "syntax", syntax == null ? "" : syntax,
+                        "description", description == null ? "": description
+                        )
+                );
+            }
+            else {
+                chatService.sendCommandReply(sender, "commands.help.line", MapUtil.of(
+                        "command", command,
+                        "subcommand", "",
+                        "permission", permission == null ? "" : permission,
+                        "syntax", syntax == null ? "" : syntax,
+                        "description", description == null ? "": description
+                        )
+                );
+            }
             return;
         }
         
