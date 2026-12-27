@@ -45,7 +45,7 @@ tasks.jar {
 }
 
 // Configure the Shadow JAR task
-var shadeGroup = "com.github.TavstalDev.yggraLib-velocity.shadow"
+var shadeGroup = "com.github.TavstalDev.yggraLib.shadow"
 tasks.shadowJar {
     archiveBaseName.set("yggraLib-velocity")
     archiveClassifier.set("") // Set the classifier for the JAR
