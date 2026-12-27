@@ -6,9 +6,7 @@ import com.github.TavstalDev.yggraLib.api.utils.MapUtil;
 import com.github.TavstalDev.yggraLib.bootstrap.services.abstraction.IChatService;
 import com.github.TavstalDev.yggraLib.bootstrap.utils.AdventureUtils;
 import com.velocitypowered.api.command.CommandManager;
-import com.velocitypowered.api.command.CommandMeta;
 import com.velocitypowered.api.command.CommandSource;
-import com.velocitypowered.api.command.SimpleCommand;
 import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ProxyServer;
 import net.kyori.adventure.text.Component;
@@ -50,11 +48,11 @@ public abstract class YggraCommand implements ICommand {
             return;
 
         CommandManager commandManager = proxyServer.getCommandManager();
-        CommandMeta commandMeta = commandManager.metaBuilder(baseCommand)
-                .aliases(aliases)
-                .plugin(plugin)
-                .build();
-        commandManager.register(commandMeta, this);
+        var commandBuilder = commandManager.metaBuilder(baseCommand)
+                .plugin(plugin);
+        if (aliases != null)
+            commandBuilder.aliases(aliases);
+        commandManager.register(commandBuilder.build(), this);
     }
 
     public YggraCommand(@NotNull IYggraPlugin plugin, @NotNull String baseCommand, @Nullable String[] aliases,
@@ -107,6 +105,8 @@ public abstract class YggraCommand implements ICommand {
     /** {@inheritDoc} */
     @Override
     public @Nullable Set<String> getAliases() {
+        if (aliases == null)
+            return null;
         return Set.of(aliases);
     }
 
