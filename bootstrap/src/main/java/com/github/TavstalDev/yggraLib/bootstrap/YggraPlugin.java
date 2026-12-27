@@ -72,7 +72,11 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
     /**
      * The library manager used to load external dependencies at runtime.
      */
-    protected final VelocityLibraryManager<IYggraPlugin> libraryManager;
+    protected VelocityLibraryManager<IYggraPlugin> libraryManager;
+
+    private final Logger slf4Logger;
+    private final String[] repositories;
+    private final LibraryInfo[] libraries;
 
     /**
      * The plugin configuration instance.
@@ -128,50 +132,17 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
      * @param repositories additional Maven repositories to register, or {@code null}
      * @param libraries additional libraries to load, or {@code null}
      */
-    public YggraPlugin(ProxyServer proxyServer, Logger slfLogger, @DataDirectory Path dataDirectory,
+    public YggraPlugin(ProxyServer proxyServer, Logger slf4Logger, @DataDirectory Path dataDirectory,
                        Metrics.Factory metricsFactory, @Nullable Integer pluginId,
                        @Nullable String[] repositories, @Nullable LibraryInfo[] libraries) {
         this.proxyServer = proxyServer;
+        this.slf4Logger = slf4Logger;
         this.dataDirectory = dataDirectory;
         this.metricsFactory = metricsFactory;
         this.pluginId = pluginId;
+        this.repositories = repositories;
+        this.libraries = libraries;
         logger = new YggraLogger(this);
-        this.libraryManager = new VelocityLibraryManager<>(slfLogger, this.dataDirectory, proxyServer.getPluginManager(), this);
-        libraryManager.addMavenCentral();
-        libraryManager.addSonatype();
-        libraryManager.addRepository("https://jitpack.io");
-        if (repositories != null) {
-            for (String repository : repositories) {
-                if (repository == null || repository.isEmpty())
-                    continue;
-
-                libraryManager.addRepository(repository);
-            }
-        }
-        if (libraries != null) {
-            for (LibraryInfo library : libraries) {
-                if (library == null)
-                    continue;
-
-                try {
-                    Library.Builder builder = Library.builder()
-                            .groupId(library.groupId)
-                            .artifactId(library.artifactId)
-                            .version(library.version);
-                    if (library.relocationInfo != null) {
-                        builder.relocate(library.relocationInfo.pattern, library.relocationInfo.relocatedPattern);
-                    }
-                    libraryManager.loadLibrary(builder.build());
-                }
-                catch (Exception ex) {
-                    logger.error(String.format("Failed to load %s.%s v%s",
-                            library.groupId,
-                            library.artifactId,
-                            library.version
-                            ), ex);
-                }
-            }
-        }
     }
 
     /**
@@ -232,6 +203,43 @@ public abstract class YggraPlugin<TConfig extends IYggraConfig> implements IYggr
 
     @Subscribe
     public void onProxyInitialization(ProxyInitializeEvent event) {
+        libraryManager = new VelocityLibraryManager<>(slf4Logger, this.dataDirectory, proxyServer.getPluginManager(), this);
+        libraryManager.addMavenCentral();
+        libraryManager.addSonatype();
+        libraryManager.addRepository("https://jitpack.io");
+        if (repositories != null) {
+            for (String repository : repositories) {
+                if (repository == null || repository.isEmpty())
+                    continue;
+
+                libraryManager.addRepository(repository);
+            }
+        }
+        if (libraries != null) {
+            for (LibraryInfo library : libraries) {
+                if (library == null)
+                    continue;
+
+                try {
+                    Library.Builder builder = Library.builder()
+                            .groupId(library.groupId)
+                            .artifactId(library.artifactId)
+                            .version(library.version);
+                    if (library.relocationInfo != null) {
+                        builder.relocate(library.relocationInfo.pattern, library.relocationInfo.relocatedPattern);
+                    }
+                    libraryManager.loadLibrary(builder.build());
+                }
+                catch (Exception ex) {
+                    logger.error(String.format("Failed to load %s.%s v%s",
+                            library.groupId,
+                            library.artifactId,
+                            library.version
+                    ), ex);
+                }
+            }
+        }
+
         loadDependencies();
 
         if (!onPrePluginEnable(event))
