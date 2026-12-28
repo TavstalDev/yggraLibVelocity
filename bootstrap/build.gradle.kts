@@ -12,8 +12,8 @@ val bstatsVersion = project.property("bstatsVersion") as String
 val libbyVersion = project.property("libbyVersion") as String
 
 dependencies {
-    compileOnly("com.velocitypowered:velocity-api:4.4.1-SNAPSHOT")
-    annotationProcessor("com.velocitypowered:velocity-api:4.4.1-SNAPSHOT")
+    compileOnly("com.velocitypowered:velocity-api:4.4.2-SNAPSHOT")
+    annotationProcessor("com.velocitypowered:velocity-api:4.4.2-SNAPSHOT")
     compileOnly("org.yaml:snakeyaml:${snakeYamlVersion}")
     compileOnly("org.bspfsystems:yamlconfiguration:${yamlConfigVersion}")
     compileOnly("com.zaxxer:HikariCP:${hikariVersion}")
