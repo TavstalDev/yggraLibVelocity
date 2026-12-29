@@ -201,15 +201,14 @@ public abstract class YggraCommand implements ICommand {
         chatService.sendCommandReply(sender, "commands.help.info");
 
         boolean reachedEnd = false;
-        int itemIndex = 0;
+
         // Display up to 15 subcommands per page
         for (int i = 0; i < 15; i++) {
-            int index = itemIndex + (page - 1) * 15;
+            int index = i + (page - 1) * 15;
             if (index >= subCommands.size()) {
                 reachedEnd = true;
                 break;
             }
-            itemIndex++;
 
             ICommand subCommand = subCommands.get(index);
             if (!subCommand.hasPermission(sender)) {
