@@ -37,6 +37,7 @@ public class SchedulerService implements IScheduler {
         var task = proxy.getScheduler().buildTask(plugin, runnable);
         if (isYggraTask) {
             yggraTask.setParentTask(task);
+            task.schedule();
             return yggraTask;
         }
         return wrap(task.schedule());
@@ -51,6 +52,7 @@ public class SchedulerService implements IScheduler {
         task.delay(delay);
         if (isYggraTask) {
             yggraTask.setParentTask(task);
+            task.schedule();
             return yggraTask;
         }
         return wrap(task.schedule());
@@ -66,6 +68,7 @@ public class SchedulerService implements IScheduler {
         task.repeat(period);
         if (isYggraTask) {
             yggraTask.setParentTask(task);
+            task.schedule();
             return yggraTask;
         }
         return wrap(task.schedule());
