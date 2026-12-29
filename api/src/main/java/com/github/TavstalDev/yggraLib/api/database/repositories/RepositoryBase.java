@@ -667,7 +667,7 @@ public abstract class RepositoryBase<ID, T> implements IRepository<ID, T> {
                 .map(cond ->
                         cond.getConditions().stream()
                                 .map(x -> buildConditionSql(x, argsList))
-                                .collect(Collectors.joining(cond.getLogic().getSqlLogic())))
+                                .collect(Collectors.joining(String.format(" %s ", cond.getLogic().getSqlLogic()))))
                 .collect(Collectors.joining(" OR "));
     }
 
