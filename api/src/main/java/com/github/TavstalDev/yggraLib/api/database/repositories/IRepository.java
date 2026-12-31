@@ -58,7 +58,7 @@ public interface IRepository<ID, T> {
      * while the groups themselves are combined with {@code OR}.
      *
      * @param cacheKey   optional cache key; use {@code null} to skip caching
-     * @param conditions the criteria groups to filter by
+     * @param conditions the criteria group(s) to filter by
      * @return a list of matching entities, or {@code null} if the query failed
      */
     @Nullable List<T> findByCriteria(@Nullable String cacheKey, QueryCriteriaGroup... conditions);
@@ -83,7 +83,7 @@ public interface IRepository<ID, T> {
      * Deletes an entity from the database.
      *
      * @param entity the entity to delete
-     * @return {@code true} if the delete worked, otherwise {@code false}
+     * @return {@code true} if delete worked, otherwise {@code false}
      */
     boolean delete(T entity);
 
@@ -91,7 +91,7 @@ public interface IRepository<ID, T> {
      * Deletes an entity by its ID.
      *
      * @param id the ID of the entity to delete
-     * @return {@code true} if the delete worked, otherwise {@code false}
+     * @return {@code true} if delete worked, otherwise {@code false}
      */
     boolean deleteById(ID id);
 
@@ -99,7 +99,7 @@ public interface IRepository<ID, T> {
      * Deletes entities that match the given conditions.
      *
      * @param conditions the conditions to filter by
-     * @return {@code true} if the delete worked, otherwise {@code false}
+     * @return {@code true} if delete worked, otherwise {@code false}
      */
     @SuppressWarnings("UnusedReturnValue")
     boolean deleteByCriteria(QueryCondition... conditions);
@@ -109,8 +109,8 @@ public interface IRepository<ID, T> {
      * Conditions within a group are combined using that group's logic,
      * while the groups themselves are combined with {@code OR}.
      *
-     * @param conditions the criteria groups to filter by
-     * @return {@code true} if the delete worked, otherwise {@code false}
+     * @param conditions the criteria group(s) to filter by
+     * @return {@code true} if delete worked, otherwise {@code false}
      */
     @SuppressWarnings("UnusedReturnValue")
     boolean deleteByCriteria(QueryCriteriaGroup... conditions);

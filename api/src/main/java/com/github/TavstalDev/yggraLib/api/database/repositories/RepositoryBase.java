@@ -288,6 +288,7 @@ public abstract class RepositoryBase<ID, T> implements IRepository<ID, T> {
         return findByCriteriaInternal(cacheKey, whereClause, args);
     }
 
+    /** {@inheritDoc} */
     @Override
     public @Nullable List<T> findByCriteria(@Nullable String cacheKey, QueryCriteriaGroup... conditions) {
         if (conditions == null || conditions.length == 0)
@@ -591,9 +592,10 @@ public abstract class RepositoryBase<ID, T> implements IRepository<ID, T> {
                 }
             }
 
+            int result;
             try (PreparedStatement delete = connection.prepareStatement(deleteSql)) {
                 setStatementParameters(delete, args);
-                delete.executeUpdate();
+                result = delete.executeUpdate();
             }
 
             connection.commit();
@@ -603,7 +605,7 @@ public abstract class RepositoryBase<ID, T> implements IRepository<ID, T> {
                 ids.forEach(id -> cache.evict("db:" + tableName + ":" + id));
                 evictAllCaches(null);
             }
-            return true;
+            return result > 0;
 
         } catch (Exception ex) {
             connection.rollback();
